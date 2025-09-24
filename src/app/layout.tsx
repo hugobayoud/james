@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { ClerkProvider, SignedIn, SignedOut, SignInButton, UserButton } from "@clerk/nextjs";
+import TanstackQueryProvider from "@/providers/tanstack.provider";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -24,10 +26,27 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        {children}
+      <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
+        <ClerkProvider>
+          <TanstackQueryProvider>
+            <header className="sticky top-0 z-50 flex items-center p-6 gap-4 bg-[var(--primary)] shadow-md">
+              <div className="flex flex-1">
+                <div>Logo</div>
+              </div>
+              <SignedOut>
+                <SignInButton>
+                  <button className="bg-cyan-400 text-white rounded-xl text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 cursor-pointer">
+                    Se connecter
+                  </button>
+                </SignInButton>
+              </SignedOut>
+              <SignedIn>
+                <UserButton />
+              </SignedIn>
+            </header>
+            <main className="pt-0">{children}</main>
+          </TanstackQueryProvider>
+        </ClerkProvider>
       </body>
     </html>
   );
